@@ -38,6 +38,16 @@ Record your plan here before editing code.
 - Leaderboard approach:
 - Workout suggestions approach:
 
+## Recommended implementation order
+
+Work from the data tier outward, keeping each change small and running its contract tests before moving to the next tier.
+
+1. **Record implementation decisions above** before changing code. Keep data access in models/services, API behavior in routes/services, and rendering in React components.
+2. **Complete the data tier.** Add required model fields and validation for users, teams, activities, and workouts, including an empty default for team members. Preserve the seed script's idempotency and unrelated records. Run the data-tier command; failures here point to schema, defaults, or seed behavior.
+3. **Complete the logic tier.** Implement activity and team creation with deliberate 4xx validation for malformed or missing references, compute activity points and timestamps, aggregate and rank leaderboard totals, and recommend workouts using the user's goal or recent activity. Unknown users should receive a deliberate 4xx. Run the API command; failures here point to endpoint behavior or response contracts.
+4. **Complete the presentation tier.** Replace placeholder cards with API-backed content for all four capabilities. Show accessible loading, empty, and error states, and request workout suggestions for the intended user. Run the frontend command; failures here point to rendering, request, or accessibility behavior.
+5. **Verify the integrated result.** Re-run all three test commands and both build commands below. Fix failures in the tier that owns the behavior rather than moving data or presentation logic across boundaries.
+
 ## Test plan
 
 Record the commands you run and what each failure means.
