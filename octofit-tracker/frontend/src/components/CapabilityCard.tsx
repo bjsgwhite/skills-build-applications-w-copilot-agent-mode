@@ -1,44 +1,17 @@
-import { useEffect, useState } from 'react';
-import { getJson } from '../api/client.js';
-
-type Props = { title: string; description: string; endpoint: string };
 type Activity = { type: string; minutes: number; points: number };
 type Team = { name: string; members: string[] };
 type LeaderboardEntry = { teamName: string; totalPoints: number; rank: number };
 type Workout = { title: string; reason: string };
-type ApiResponse = {
+export type ApiResponse = {
   activities?: Activity[];
   teams?: Team[];
   leaderboard?: LeaderboardEntry[];
   suggestions?: Workout[];
 };
 
-export function CapabilityCard({ title, description, endpoint }: Props) {
-  const [data, setData] = useState<ApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+type Props = { title: string; description: string; data: ApiResponse | null; loading: boolean; error: boolean };
 
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(false);
-    setData(null);
-
-    getJson<ApiResponse>(endpoint)
-      .then((response) => {
-        if (active) setData(response);
-      })
-      .catch(() => {
-        if (active) setError(true);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [endpoint]);
+export function CapabilityCard({ title, description, data, loading, error }: Props) {
 
   const activities = data?.activities;
   const teams = data?.teams;
